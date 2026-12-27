@@ -144,6 +144,31 @@ python3 scripts/experiments.py MODELS_DIR results/50k.csv --points 50000 --seeds
 uv run scripts/reconstruct.py OUT.png --view RX RY RZ "Clean=clean.xyz" "Noisy=noisy.xyz" "C-GLR=out.xyz"
 ```
 
+## BGA-TV (this branch)
+
+[Dinesh et al. 2018](https://arxiv.org/abs/1804.10831), in `src/bga_tv`. The graph of nearest neighbours is approximated by a
+bipartite one, so that the normal of each point is a linear function of its position given two points of the other side. The
+total variation of the normals is then minimized by ADMM, one side at a time.
+
+```sh
+build/denoise_bga_tv noisy.xyz out.xyz --clean clean.xyz
+python3 scripts/experiments.py MODELS_DIR results/bga-tv-full.csv --points 0 --seeds 1 --methods BGA-TV
+```
+
+| Parameter | Option | Default | Source |
+|---|---|---|---|
+| Neighbours, `k` | `--k` | 8 | paper |
+| Width of the weights, `σ_p` | `--sigma-p` | 1.5 | paper |
+| ADMM penalty, `ρ` | `--rho` | 5 | paper |
+| Total variation, `γ` | `--gamma` | 0.05 | paper, for its lower noise level |
+| Passes over both sides | `--iterations` | 5 | chosen here |
+
+Two details differ from the paper. The Kullback-Leibler divergence that assigns a side to each point is computed on the point
+and its neighbours, not on the whole graph. The inner proximal iterations are replaced by their limit, which has a closed
+form. With the noise and parameters of the paper (σ = 0.1) and 10,000 points, the distance on Anchor falls by about 4 %; the
+paper reports 19 %, without giving the number of points. Results: [full clouds](results/bga-tv-full.md),
+[50,000 points](results/bga-tv-50k.md).
+
 ## Compared methods
 
 | Method | Reference | Branch |

@@ -11,9 +11,7 @@
 
 #include "kdtree.hpp"
 
-namespace {
-
-void orient(const Cloud& cloud, const std::vector<std::vector<int>>& graph, Cloud& normals) {
+void orient_normals(const Cloud& cloud, const std::vector<std::vector<int>>& graph, Cloud& normals) {
   // The highest point of a closed surface has its outward normal pointing up, so it is a
   // reliable place to start. Each connected component gets its own start.
   std::vector<int> by_height(cloud.rows());
@@ -41,8 +39,6 @@ void orient(const Cloud& cloud, const std::vector<std::vector<int>>& graph, Clou
     }
   }
 }
-
-}  // namespace
 
 Cloud estimate_normals(const Cloud& cloud, int k) {
   if (k < 3 || k > cloud.rows()) throw std::runtime_error("normals: need 3 <= k <= number of points");
@@ -73,6 +69,6 @@ Cloud estimate_normals(const Cloud& cloud, int k) {
       const int j = graph[i][e];
       if (std::find(graph[j].begin(), graph[j].end(), i) == graph[j].end()) graph[j].push_back(i);
     }
-  orient(cloud, graph, normals);
+  orient_normals(cloud, graph, normals);
   return normals;
 }
