@@ -1,0 +1,14 @@
+# Rules of this repository in a form `agentctl rules --check .` can read. The prose is in AGENTS.md.
+
+[[rule]]
+name = "english-everywhere"
+kind = "language"
+expect = "english"
+rule = "File names, code, comments, docs and commit messages are in English. Exception: the title of a cited work stays in its own language."
+why = "The repository is public. The audience decides the language, not the chat in which a file was requested."
+
+[[rule]]
+name = "default-is-the-thesis"
+kind = "process"
+rule = "The default follows the method as the thesis describes it. Additions stay behind an option, off by default, and are listed as extensions."
+why = "Otherwise a result of this code could be taken for a result of the original method."

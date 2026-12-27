@@ -1,0 +1,14 @@
+build/
+.venv/
+__pycache__/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# point clouds and meshes: large, and the benchmark models are not ours to redistribute
+data/
+*.ply
+*.obj
+*.pcd
+*.xyz
