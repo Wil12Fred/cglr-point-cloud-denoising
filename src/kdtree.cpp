@@ -63,3 +63,23 @@ void KdTree::search(int id, const Eigen::RowVector3d& q, std::size_t k, std::vec
   // The other side can only help if the splitting plane is closer than the worst neighbour.
   if (heap.size() < k || d * d <= heap.front().dist2) search(d < 0 ? node.right : node.left, q, k, heap);
 }
+
+std::vector<Neighbor> KdTree::within(const Eigen::RowVector3d& q, double radius) const {
+  std::vector<Neighbor> found;
+  std::vector<int> pending;
+  if (!nodes_.empty()) pending.push_back(0);
+  while (!pending.empty()) {
+    const Node& node = nodes_[pending.back()];
+    pending.pop_back();
+    if (node.axis < 0) {
+      for (int i = node.begin; i < node.end; ++i) {
+        const double dist2 = (cloud_.row(order_[i]) - q).squaredNorm();
+        if (dist2 < radius * radius) found.push_back({dist2, order_[i]});
+      }
+      continue;
+    }
+    if (q(node.axis) - radius <= node.split) pending.push_back(node.left);
+    if (q(node.axis) + radius >= node.split) pending.push_back(node.right);
+  }
+  return found;
+}

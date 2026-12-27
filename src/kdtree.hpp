@@ -19,6 +19,8 @@ class KdTree {
   // The k nearest points, closest first (fewer if the cloud is smaller).
   // A query that is itself a point of the cloud finds itself at distance 0.
   std::vector<Neighbor> nearest(const Eigen::RowVector3d& query, int k) const;
+  // Every point closer than `radius`, in no particular order.
+  std::vector<Neighbor> within(const Eigen::RowVector3d& query, double radius) const;
 
  private:
   struct Node {

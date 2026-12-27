@@ -144,6 +144,28 @@ python3 scripts/experiments.py MODELS_DIR results/50k.csv --points 50000 --seeds
 uv run scripts/reconstruct.py OUT.png --view RX RY RZ "Clean=clean.xyz" "Noisy=noisy.xyz" "C-GLR=out.xyz"
 ```
 
+## AWLOP (this branch)
+
+The resampling step of [Huang et al. 2013](https://doi.org/10.1145/2421636.2421645), section 4, in `src/awlop`. Each round
+smooths the normals with weights of distance and angle (eq. 2), and then moves the points towards the noisy cloud, ignoring
+those far from the tangent plane, while they repel each other (eq. 3). Both terms carry the density weights of WLOP.
+
+```sh
+build/denoise_awlop noisy.xyz out.xyz --clean clean.xyz
+python3 scripts/experiments.py MODELS_DIR results/awlop-full.csv --points 0 --seeds 1 --methods AWLOP
+```
+
+| Parameter | Option | Default | Source |
+|---|---|---|---|
+| Neighbourhood, `σ_p` | `--sigma-p` | `3h`, with `h = diagonal / sqrt(points)` | the paper uses `h`, and `3h` for higher noise |
+| Angle, `σ_n` | `--sigma-n` | 15° | paper |
+| Repulsion, `μ` | `--mu` | 0.45 | paper |
+| Rounds | `--iterations` | 3 | paper |
+| Normal updates and projections per round | `--smooth`, `--project` | 1 and 1 | chosen here |
+
+Every point of the cloud is projected, instead of a random subset, and the upsampling step is left out, because the results
+are compared point by point. Results: [full clouds](results/awlop-full.md), [50,000 points](results/awlop-50k.md).
+
 ## Compared methods
 
 | Method | Reference | Branch |

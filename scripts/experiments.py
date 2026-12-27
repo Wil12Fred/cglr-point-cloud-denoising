@@ -19,7 +19,7 @@ MODELS = {"Anchor": ("anchor.ply", 10), "Bunny": ("bunny0.obj", 12), "Daratech":
 # Program of each method and its options. {k} is the K of the model.
 GLR = ["denoise", "--k", "{k}"]
 METHODS = {"M=I": [*GLR, "--method", "fgl", "--metric", "fixed"], "FGL-GLR": [*GLR, "--method", "fgl"],
-           "C-GLR": [*GLR, "--method", "cglr"]}
+           "C-GLR": [*GLR, "--method", "cglr"], "AWLOP": ["denoise_awlop"]}
 METRICS = ["delta", "D_mean", "SNR", "nearest"]
 FIELDS = ["model", "sigma", "seed", "method", "iterations"] + METRICS
 
